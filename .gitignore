@@ -1,0 +1,11 @@
+# Bản đóng gói cũ, không cần trên GitHub
+*.zip
+
+# Ảnh gốc PNG (trang dùng bản WebP đã nén)
+assets/Quiet tea ritual in Van Han Hills.png
+assets/Mat_sau_Minh_Nguyet_450x280_Trong_suot.png
+
+# File hệ thống
+Thumbs.db
+desktop.ini
+.DS_Store
