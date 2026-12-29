@@ -1,5 +1,5 @@
 const contact = {
-  phone: "0328225886", // Ví dụ định dạng quốc tế: +84…
+  phone: "+84328225886", // Số điện thoại in trên mặt sau hộp: 0328 225 886
   zalo: "https://zalo.me/0328225886", // URL https://zalo.me/...
   price: "", // Giá hiển thị đã được xác nhận
 };
@@ -26,7 +26,7 @@ const contactLinks = document.querySelector("#contact-links");
 const channels = [];
 
 if (/^\+?[0-9]{8,15}$/.test(contact.phone)) {
-  const shownPhone = contact.phone.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
+  const shownPhone = contact.phone.replace(/^\+84/, "0").replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
   channels.push({ href: "tel:" + contact.phone, label: "Gọi đặt trà · " + shownPhone, footer: "Điện thoại: " + shownPhone });
 }
 
