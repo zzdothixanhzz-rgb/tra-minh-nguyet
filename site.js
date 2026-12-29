@@ -1,34 +1,58 @@
 const contact = {
-  phone: "+84328225886", // Số điện thoại in trên mặt sau hộp: 0328 225 886
-  zalo: "", // URL https://zalo.me/...
+  phone: "0328225886", // Ví dụ định dạng quốc tế: +84…
+  zalo: "https://zalo.me/0328225886", // URL https://zalo.me/...
   price: "", // Giá hiển thị đã được xác nhận
 };
 
+// Thông tin pháp lý: điền khi có giấy tờ. Dòng nào để trống sẽ được ẩn.
+const legal = {
+  maSo: "", // Số giấy chứng nhận đăng ký hộ kinh doanh
+  ngayCap: "", // Ví dụ: 12/03/2024
+  noiCap: "", // Ví dụ: Phòng Tài chính – Kế hoạch …
+  email: "", // Ví dụ: tenban@gmail.com
+};
+
+for (const el of document.querySelectorAll("[data-legal]")) {
+  const value = (legal[el.dataset.legal] || "").trim();
+  el.textContent = value;
+  if (el.dataset.legal === "email" && value) el.href = "mailto:" + value;
+}
+for (const row of document.querySelectorAll("[data-legal-row]")) {
+  row.hidden = !(legal[row.dataset.legalRow] || "").trim();
+}
+
 const orderLinks = document.querySelector("#order-links");
+const contactLinks = document.querySelector("#contact-links");
 const channels = [];
 
 if (/^\+?[0-9]{8,15}$/.test(contact.phone)) {
-  channels.push({ href: "tel:" + contact.phone, label: "Gọi đặt trà" });
+  const shownPhone = contact.phone.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
+  channels.push({ href: "tel:" + contact.phone, label: "Gọi đặt trà · " + shownPhone, footer: "Điện thoại: " + shownPhone });
 }
 
 if (/^https:\/\/zalo\.me\/[a-z0-9_-]+\/?$/i.test(contact.zalo)) {
-  channels.push({ href: contact.zalo, label: "Nhắn Zalo" });
+  channels.push({ href: contact.zalo, label: "Nhắn Zalo", footer: "Nhắn Zalo" });
 }
 
 for (const channel of channels) {
   const link = document.createElement("a");
   link.href = channel.href;
   link.textContent = channel.label;
+  const footerLink = link.cloneNode(true);
+  footerLink.textContent = channel.footer;
   link.className = "button";
-  orderLinks.append(link);
+  orderLinks?.append(link);
+  contactLinks?.append(footerLink);
 }
 
-orderLinks.hidden = channels.length === 0;
+for (const box of [orderLinks, contactLinks]) {
+  if (box) box.hidden = channels.length === 0;
+}
 
-if (contact.price.trim()) {
-  const price = document.querySelector("#price");
-  price.textContent = contact.price;
-  price.hidden = false;
+const priceEl = document.querySelector("#price");
+if (priceEl && contact.price.trim()) {
+  priceEl.textContent = contact.price;
+  priceEl.hidden = false;
 }
 
 const boxShowcase = document.querySelector(".box-showcase");
