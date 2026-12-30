@@ -266,12 +266,12 @@
     ground.style.background = "radial-gradient(closest-side, rgba(11,32,24,.5), rgba(11,32,24,.27) 55%, transparent)";
 
     const label = face(box, w, d, [0, 0, 0], "down", { file: "mat-sau.webp" });
-    face(box, w, h - 2, [0, h / 2 - 1, d / 2 - 2], "front", { shade: .06 });
+    face(box, w, h, [0, h / 2, d / 2 - 1], "front", { shade: .06 });
     face(box, w, h, [0, h / 2, -d / 2], "back");
-    face(box, d - 2, h - 2, [w / 2, h / 2 - 1, -1], "right", { file: "canh-ben.webp", shade: .14 });
-    face(box, d - 2, h - 2, [-w / 2, h / 2 - 1, -1], "left", { file: "canh-ben.webp", shade: .14, mirror: true });
+    face(box, d - 1, h, [w / 2, h / 2, -.5], "right", { file: "canh-ben.webp", shade: .14 });
+    face(box, d - 1, h, [-w / 2, h / 2, -.5], "left", { file: "canh-ben.webp", shade: .14, mirror: true });
     // Miệng khay và thành trong màu đỏ, bên dưới là khay 30 gói vẽ sẵn
-    const rim = face(box, w, d - 2, [0, h - 2, -1], "up"), wall = 5, iw = w - 2 * wall, id = d - 2 - 2 * wall, top = TRAY.insertTop, wh = h - top - 1;
+    const rim = face(box, w, d - 1, [0, h - .4, -.5], "up"), wall = 5, iw = w - 2 * wall, id = d - 2 - 2 * wall, top = TRAY.insertTop, wh = h - top;
     rim.style.background = "none"; rim.style.border = `${wall * S}px solid ${COLOR.inside}`;
     const red = (shade) => ({ color: COLOR.inside, shade });
     face(box, w - 4, d - 6, [0, top - 1, -1], "up", red(.2)); // lót dưới để không hở mép giữa các mặt
