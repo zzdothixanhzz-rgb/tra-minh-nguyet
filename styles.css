@@ -177,9 +177,9 @@ summary { cursor: pointer; font-weight: 650; }
   html { scroll-behavior: auto; }
 }
 /* Nút nổi về đầu trang (site.js tạo nút và bật lớp "show" khi đã cuộn xuống) */
-.to-top { position: fixed; right: calc(clamp(14px, 2vw, 28px) + env(safe-area-inset-right, 0px)); bottom: calc(clamp(14px, 2vw, 28px) + env(safe-area-inset-bottom, 0px)); z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--gold); border-radius: 50%; background: var(--forest); color: var(--gold); box-shadow: 0 4px 14px rgba(11,32,24,.3); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.to-top { position: fixed; right: calc(clamp(14px, 2vw, 28px) + env(safe-area-inset-right, 0px)); bottom: calc(clamp(14px, 2vw, 28px) + env(safe-area-inset-bottom, 0px)); z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--forest); border-radius: 50%; background: var(--gold); color: var(--dark); box-shadow: 0 4px 14px rgba(11,32,24,.3); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
 .to-top.show { opacity: 1; visibility: visible; }
-.to-top:hover { background: var(--gold); color: var(--dark); }
+.to-top:hover { background: #f2d9ad; }
 .to-top:focus-visible { outline-color: #735730; box-shadow: 0 0 0 4px var(--cream); }
 .to-top svg { width: 22px; height: 22px; }
 .footer-bottom p { padding-inline-end: 3.5rem; }
