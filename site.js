@@ -64,3 +64,19 @@ if (boxShowcase && boxToggle) {
     boxToggle.textContent = paused ? "Tiếp tục xoay" : "Tạm dừng xoay";
   });
 }
+
+// Nút nổi về đầu trang: hiện khi khách đã cuộn xuống, bấm vào thì trở lên trên cùng.
+const toTop = document.createElement("button");
+toTop.type = "button";
+toTop.className = "to-top";
+toTop.title = "Về đầu trang";
+toTop.setAttribute("aria-label", "Về đầu trang");
+toTop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>';
+toTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0 }); // Trượt êm theo scroll-behavior trong styles.css
+  document.querySelector(".header .brand")?.focus({ preventScroll: true });
+});
+const updateToTop = () => toTop.classList.toggle("show", window.scrollY > 300);
+window.addEventListener("scroll", updateToTop, { passive: true });
+document.body.append(toTop);
+updateToTop();
