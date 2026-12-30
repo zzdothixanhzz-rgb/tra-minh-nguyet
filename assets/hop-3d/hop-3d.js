@@ -270,17 +270,17 @@
     face(box, w, h, [0, h / 2, -d / 2], "back");
     face(box, d - 1, h, [w / 2, h / 2, -.5], "right", { file: "canh-ben.webp", shade: .14 });
     face(box, d - 1, h, [-w / 2, h / 2, -.5], "left", { file: "canh-ben.webp", shade: .14, mirror: true });
-    // Miệng khay và thành trong màu đỏ, bên dưới là khay 30 gói vẽ sẵn
-    const rim = face(box, w, d - 1, [0, h - .4, -.5], "up"), wall = 5, iw = w - 2 * wall, id = d - 2 - 2 * wall, top = TRAY.insertTop, wh = h - top;
+    // Lòng hộp: miệng khay và thành trong màu đỏ, bên dưới là khay 30 gói vẽ sẵn. Ẩn hẳn khi nắp đóng
+    const inner = group(box), rim = face(inner, w, d - 2, [0, h - 2, -1], "up"), wall = 5, iw = w - 2 * wall, id = d - 2 - 2 * wall, top = TRAY.insertTop, wh = h - top - 1;
     rim.style.background = "none"; rim.style.border = `${wall * S}px solid ${COLOR.inside}`;
     const red = (shade) => ({ color: COLOR.inside, shade });
-    face(box, w - 4, d - 6, [0, top - 1, -1], "up", red(.2)); // lót dưới để không hở mép giữa các mặt
-    face(box, w, 4, [0, h - 2, .4 - d / 2], "front", { color: COLOR.lidInside });
-    face(box, iw, id, [0, top, -1], "up", { color: COLOR.insert, file: "khay-30-goi.webp" });
-    face(box, iw, wh, [0, top + wh / 2 - .5, -1 - id / 2], "front", red(.12));
-    face(box, iw, wh, [0, top + wh / 2 - .5, -1 + id / 2], "back", red(.4));
-    face(box, id, wh, [-iw / 2, top + wh / 2 - .5, -1], "right", red(.3));
-    face(box, id, wh, [iw / 2, top + wh / 2 - .5, -1], "left", red(.3));
+    face(inner, w - 4, d - 6, [0, top - 1, -1], "up", red(.2)); // lót dưới để không hở mép giữa các mặt
+    face(inner, w, 4, [0, h - 2, .4 - d / 2], "front", { color: COLOR.lidInside });
+    face(inner, iw, id, [0, top, -1], "up", { color: COLOR.insert, file: "khay-30-goi.webp" });
+    face(inner, iw, wh, [0, top + wh / 2 - .5, -1 - id / 2], "front", red(.12));
+    face(inner, iw, wh, [0, top + wh / 2 - .5, -1 + id / 2], "back", red(.4));
+    face(inner, id, wh, [-iw / 2, top + wh / 2 - .5, -1], "right", red(.3));
+    face(inner, id, wh, [iw / 2, top + wh / 2 - .5, -1], "left", red(.3));
 
     const lid = group(box), flap = group(lid), flapH = 54;
     face(lid, w, d, [0, 0, d / 2], "up", { file: "mat-truoc.webp" });
@@ -297,6 +297,7 @@
         box.style.transform = `${at(0, p.y, p.z)} rotateX(${-p.tilt}rad)`;
         lid.style.transform = `${at(0, h, -d / 2)} rotateX(${p.lid}rad)`;
         flap.style.transform = `${at(0, 0, d)} rotateX(${-p.flap}rad)`;
+        inner.style.display = p.lid > 0 ? "" : "none";
         ground.style.transform = `${at(0, -1, 0)} rotateX(90deg) scale(${p.shadowW / w},${p.shadowD / w})`;
         ground.style.opacity = p.shadow;
         if (lying !== p.lying) { lying = p.lying; label.style.transform = `rotateX(-90deg) rotateZ(${lying ? 0 : 180}deg)`; }
