@@ -334,7 +334,7 @@
     let aspect = 1;
     const view = { ...VIEW_CLOSED };
     let opened = false, openT = 0, tween = null, swayPhase = 0, spinRamp = 0;
-    let visible = true, frameId = 0, last = 0;
+    let visible = true, frameId = 0, last = 0, labelLying = false;
     const isManual = () => reduceMotion.matches || showcase.classList.contains("paused");
     const homeView = () => (opened ? VIEW_OPEN : VIEW_CLOSED);
 
@@ -351,11 +351,14 @@
       const tilt = (1 - lie) * Math.PI / 2, stand = Math.sin(tilt); // đứng khi đóng, nằm xuống khi mở
       const zoomIn = clamp(view.zoom - 1, 0, 1), tan = Math.tan(FOV / 2);
       const halfH = mix(212, 307, lie), halfW = mix(262, 276, lie);
+      // Nhãn đáy luôn đọc xuôi: khi hộp đứng nhìn từ sau, khi hộp nằm nhìn từ dưới lên. Chỉ đổi chiều lúc đáy khuất hẳn
+      const facing = -Math.cos(tilt) * Math.sin(view.pitch) - stand * Math.cos(view.yaw) * Math.cos(view.pitch);
+      if (facing < -.08) labelLying = lie > .5;
       box.draw({
         yaw: view.yaw, pitch: view.pitch, zoom: view.zoom, tilt,
         y: BOX.d / 2 * stand, z: -BOX.h / 2 * stand,
         lid: lift * 108 * RAD, flap: lift * 20 * RAD,
-        lying: lie > .5, // nhãn đáy luôn đọc xuôi: khi hộp đứng nhìn từ sau, khi hộp nằm nhìn từ dưới lên
+        lying: labelLying,
         targetY: mix(BOX.d / 2, mix(160, 50, zoomIn), lie),
         distance: (Math.max(halfH / tan, halfW / (tan * aspect)) + 120) / view.zoom,
         shadowW: BOX.w * 1.2, shadowD: mix(BOX.h * 3.2, BOX.d * 1.35, lie), shadow: clamp(view.pitch / (6 * RAD), 0, 1),
